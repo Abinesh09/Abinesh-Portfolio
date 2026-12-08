@@ -684,6 +684,9 @@ main>section.band{isolation:isolate}
 .kcard{transition:translate .3s cubic-bezier(.34,1.56,.64,1)}.kcard:hover{translate:10px -4px}
 @media(max-width:700px){.cm{opacity:.5;scale:.6}}
 @media(prefers-reduced-motion:reduce){.cm,.cm-p,#qf .btn{animation:none}.cm-p{display:none}}
+</style><style>/* all skills visible */
+.fld{height:780px}.fc li{font-size:13px}
+@media(max-width:600px){.fld{height:1120px}.fc{padding:12px}.fc li{font-size:12px}}
 </style></head>
 <body>
 <header><div class="w"><a class="logo" href="#top">ABINESH</a>
@@ -1023,7 +1026,7 @@ try{const r=await fetch('https://formsubmit.co/ajax/'+to,{method:'POST',headers:
 catch(x){const u='https://mail.google.com/mail/?view=cm&to='+to+'&su='+encodeURIComponent('Portfolio message from '+n)+'&body='+encodeURIComponent(m+'\n\n- '+n);st.className='fst bad';st.innerHTML='Could not send directly. <a href="'+u+'" target="_blank" rel="noopener">Open Gmail with your message</a> or email '+to+'.'}
 btn.disabled=false;btn.textContent=o}})();
 (function(){const D=[{"t": "Backend", "m": ["Go (Golang)", "Node.js", "GraphQL"], "n": 3}, {"t": "Frontend", "m": ["React.js", "TypeScript", "JavaScript"], "n": 3}, {"t": "Data", "m": ["PostgreSQL", "MongoDB", "SQL"], "n": 2}, {"t": "AI", "m": ["Generative AI", "LLM Integration", "Prompt Engineering"], "n": 3}, {"t": "DevOps", "m": ["Docker", "Linux", "Cloud Deployment"], "n": 1}, {"t": "Full stack", "m": ["MERN Stack", "End-to-End Development", "API Integration"], "n": 2}],f=$('#fld'),c=$('#fc'),h=$('#fh');if(!f)return;
-c.innerHTML=D.map((d,i)=>'<article class="fc" style="--i:'+i+'"><small>0'+(i+1)+'</small><h4>'+d.t+'</h4><ul>'+d.m.map(n=>'<li>'+n+'</li>').join('')+'</ul>'+(d.n?'<em>+ '+d.n+' more</em>':'')+'</article>').join('');
+c.innerHTML=D.map((d,i)=>'<article class="fc" style="--i:'+i+'"><small>0'+(i+1)+'</small><h4>'+d.t+'</h4><ul>'+d.m.concat(({"Backend": ["Fiber", "REST APIs", "Backend Architecture"], "Frontend": ["HTML5", "CSS3", "Vite"], "Data": ["Database Design", "Data Modeling"], "AI": ["Local AI Models", "AI Assistant Development", "Whisper / Speech Recognition"], "DevOps": ["API Testing"], "Full stack": ["Full Stack Architecture", "Application Development"]})[d.t]||[]).map(n=>'<li>'+n+'</li>').join('')+'</ul></article>').join('');
 const lay=()=>{const fx=f.clientWidth/2,fy=f.clientHeight-110;c.querySelectorAll('.fc').forEach(e=>{e.style.setProperty('--tx',(fx-(e.offsetLeft+e.offsetWidth/2))+'px');e.style.setProperty('--ty',(fy-(e.offsetTop+e.offsetHeight/2))+'px')})};
 lay();addEventListener('resize',lay);
 const set=o=>{f.classList.toggle('open',o);f.setAttribute('aria-expanded',o);h.textContent=o?'Tap the folder to close it':'Tap the folder to open it'};
